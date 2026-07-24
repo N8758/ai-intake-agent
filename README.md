@@ -1,89 +1,107 @@
 # 🤖 AI Intake Agent Pipeline for Healthcare CRM Automation
 
-An AI-powered healthcare CRM automation system that processes patient and healthcare lead records, classifies them using multiple AI agents, generates personalized follow-up messages, creates CRM payloads, and visualizes results through an interactive Streamlit dashboard.
+An AI-powered healthcare intake pipeline that automates patient and healthcare lead processing using Large Language Models (LLMs). The system ingests records from CSV files, enriches and validates data, classifies patients, generates personalized follow-up messages, creates CRM-ready payloads, and visualizes the complete processing pipeline through an interactive dashboard.
 
 ---
 
-# 📌 Features
+# 🚀 Features
 
-- CSV Upload & Processing
-- AI-Powered Data Enrichment
-- Multi-Agent AI Pipeline
-- Lead & Patient Classification
+- CSV Record Upload
+- AI-Powered Data Validation
+- Data Enrichment
+- Healthcare Lead & Patient Classification
 - Priority Assignment
 - AI Decision Making
+- Confidence Scoring
 - AI Reasoning Generation
-- Personalized Message Generation
+- Personalized Follow-up Message Generation
 - CRM Payload Generation
 - PostgreSQL Database Integration
-- FastAPI REST APIs
-- Streamlit Dashboard
-- Processing Logs
-- Error Handling
+- FastAPI REST API
+- Interactive Streamlit Dashboard
+- Processing Logs & Audit Trail
+- Multi-LLM Support (Gemini + Groq)
 
 ---
 
 # 🏗️ System Architecture
 
-```
+```text
                 CSV Upload
                      │
                      ▼
-             FastAPI Backend
+              FastAPI Backend
                      │
                      ▼
-            Ingestion Service
+           Record Ingestion Service
                      │
                      ▼
-          Enrichment Service
+            Data Validation Agent
                      │
                      ▼
-       Classification Service
-        ├── Classifier Agent
-        ├── Priority Agent
-        ├── Decision Agent
-        ├── Reasoning Agent
-        └── Validation Agent
+          AI Classification Agent
                      │
                      ▼
-           Messaging Service
-        ├── Message Agent
-        └── Summary Agent
+        AI Decision & Priority Engine
                      │
                      ▼
-           PostgreSQL Database
+     AI Reasoning & Summary Generation
                      │
                      ▼
-             CRM Payload Service
+      Personalized Message Generation
                      │
                      ▼
-           Streamlit Dashboard
+          PostgreSQL Database
+                     │
+                     ▼
+         CRM Payload Generation
+                     │
+                     ▼
+          Streamlit Dashboard
 ```
 
 ---
 
-# 🚀 Technology Stack
+# 🧠 AI Pipeline
+
+The AI pipeline processes every uploaded healthcare record through multiple stages:
+
+1. Data Validation
+2. Data Enrichment
+3. Classification
+4. Priority Assignment
+5. Decision Generation
+6. Confidence Score Calculation
+7. AI Reasoning Generation
+8. Personalized Follow-up Message Generation
+9. CRM Payload Creation
+10. Database Storage
+11. Dashboard Visualization
+
+---
+
+# 🛠 Technology Stack
 
 ## Backend
 
-- FastAPI
 - Python
+- FastAPI
 - SQLAlchemy
 - Pydantic
-
-## Frontend
-
-- Streamlit
-- Pandas
 
 ## Database
 
 - PostgreSQL
 
-## AI
+## AI Models
 
 - Google Gemini
 - Groq LLM
+
+## Dashboard
+
+- Streamlit
+- Pandas
 
 ## Deployment
 
@@ -94,8 +112,8 @@ An AI-powered healthcare CRM automation system that processes patient and health
 
 # 📂 Project Structure
 
-```
-AI-Agent-Pipeline
+```text
+AI-Intake-Agent/
 │
 ├── app/
 │   ├── agents/
@@ -104,39 +122,45 @@ AI-Agent-Pipeline
 │   ├── database/
 │   ├── ingestion/
 │   ├── llm/
-│   ├── middleware/
 │   ├── output/
 │   ├── schemas/
 │   ├── services/
 │   ├── templates/
-│   └── utils/
+│   ├── utils/
+│   └── main.py
 │
 ├── frontend/
 │
-├── docs/
-│
-├── demo/
-│
 ├── requirements.txt
 ├── README.md
-└── .env
+├── .env.example
+└── .gitignore
 ```
 
 ---
 
-# 🤖 AI Agents
+# 🤖 AI Components
 
-## 1. Classifier Agent
+## Validation Agent
 
-Determines whether the incoming record is:
-
-- New Lead
-- Existing Patient
-- Follow-up Patient
+- Validates incoming healthcare records
+- Detects missing or invalid fields
+- Ensures data consistency
 
 ---
 
-## 2. Priority Agent
+## Classification Agent
+
+Classifies records into categories such as:
+
+- New Patient
+- Existing Patient
+- Follow-up Patient
+- Healthcare Lead
+
+---
+
+## Priority Engine
 
 Assigns:
 
@@ -144,50 +168,50 @@ Assigns:
 - MEDIUM
 - HIGH
 
-priority based on AI analysis.
+priority using AI analysis.
 
 ---
 
-## 3. Decision Agent
+## Decision Engine
 
-Determines the next action.
+Determines the next recommended action.
 
-Example:
+Examples:
 
 - Schedule Appointment
 - Immediate Follow-up
-- Contact Sales
 - Manual Review
+- Contact Care Team
 
 ---
 
-## 4. Reasoning Agent
+## Reasoning Generator
 
-Explains why the AI selected a particular decision.
+Explains why the AI made its decision.
 
 Example:
 
-> Patient requested urgent consultation. High priority assigned due to immediate medical requirement.
+> Patient reported severe chest pain requiring immediate medical attention. High priority assigned for urgent follow-up.
 
 ---
 
-## 5. Message Agent
+## Message Generator
 
-Generates personalized follow-up communication.
+Creates personalized patient communication.
 
 Example:
 
-> Dear John, thank you for contacting our healthcare center. Our team will contact you shortly.
+> Dear John, thank you for contacting our healthcare center. Our medical team will contact you shortly.
 
 ---
 
-## 6. Summary Agent
+## Summary Generator
 
-Creates a short summary of the processed record.
+Generates a concise summary for CRM and dashboard display.
 
 ---
 
-# 📊 Database Tables
+# 🗄 Database Tables
 
 - records
 - reasoning_logs
@@ -197,59 +221,63 @@ Creates a short summary of the processed record.
 
 ---
 
-# 📤 API Endpoints
+# 🌐 REST API
 
 ## Upload CSV
 
-```
+```http
 POST /pipeline/upload
 ```
 
----
+## Get Records
 
-## Records
-
-```
+```http
 GET /records
 ```
 
----
+## Get CRM Payloads
 
-## CRM Payloads
-
-```
+```http
 GET /crm
 ```
 
----
+## Get Messages
 
-## Generated Messages
-
-```
+```http
 GET /messages
 ```
 
----
+## Get Reasoning Logs
 
-## Reasoning Logs
-
-```
+```http
 GET /reasoning
 ```
 
----
+## Get Processing Logs
 
-## Processing Logs
-
-```
+```http
 GET /logs
 ```
 
 ---
 
-# 📈 Processing Flow
+# 📊 Dashboard
 
-```
+The Streamlit dashboard provides:
+
+- Upload Records
+- Dashboard Analytics
+- Patient Records
+- AI Reasoning
+- Generated Messages
+- CRM Payloads
+- Processing Logs
+
+---
+
+# 🔄 Processing Flow
+
+```text
 CSV Upload
       │
       ▼
@@ -265,7 +293,7 @@ Classification
 Priority Assignment
       │
       ▼
-Decision Making
+Decision Generation
       │
       ▼
 Reasoning Generation
@@ -288,12 +316,12 @@ Dashboard Visualization
 
 ---
 
-# 💻 Installation
+# ⚙ Installation
 
 Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/ai-agent-pipeline.git
+git clone https://github.com/yourusername/ai-intake-agent.git
 ```
 
 Install dependencies
@@ -304,11 +332,18 @@ pip install -r requirements.txt
 
 Configure environment variables
 
-```
-DATABASE_URL=postgresql://username:password@localhost:5432/ai_pipeline
-GEMINI_API_KEY=your_gemini_key
-GROQ_API_KEY=your_groq_key
+```env
+DATABASE_URL=postgresql://username:password@localhost:5432/ai_intake_agent
+
 LLM_PROVIDER=groq
+
+GROQ_API_KEY=your_groq_api_key
+
+GROQ_MODEL=llama-3.3-70b-versatile
+
+GEMINI_API_KEY=your_gemini_api_key
+
+GEMINI_MODEL=gemini-2.5-flash
 ```
 
 Run Backend
@@ -317,7 +352,7 @@ Run Backend
 uvicorn app.main:app --reload
 ```
 
-Run Frontend
+Run Dashboard
 
 ```bash
 streamlit run Home.py
@@ -325,37 +360,43 @@ streamlit run Home.py
 
 ---
 
-# 📊 Dashboard Modules
+# 🚀 Deployment
 
-- Dashboard
-- Records
-- AI Agent Reasoning
-- Generated Messages
-- CRM Output
-- Processing Logs
+## Backend
+
+- Render
+
+## Dashboard
+
+- Streamlit Cloud
+
+## Database
+
+- PostgreSQL
 
 ---
 
-# 🔐 Security
+# 🔒 Security
 
 - Environment Variables
-- Database Persistence
 - Input Validation
-- Error Logging
-- API Exception Handling
+- Error Handling
+- Processing Logs
+- Database Persistence
+- Secure API Configuration
 
 ---
 
-# 🚀 Future Improvements
+# 🔮 Future Improvements
 
-- Authentication & Authorization
-- Role-Based Access Control
+- JWT Authentication
+- Role-Based Access Control (RBAC)
 - Docker Support
 - Kubernetes Deployment
-- Background Queue Processing
-- Multi-Tenant Support
-- Email & SMS Integration
+- Background Task Queue
+- Email & SMS Notifications
 - FHIR API Integration
+- Multi-Tenant Architecture
 
 ---
 
@@ -363,21 +404,22 @@ streamlit run Home.py
 
 **Nilesh Pulate**
 
-Full Stack AI Developer
+**Full Stack AI Developer**
 
-Tech Stack:
+### Skills
+
 - Python
 - FastAPI
-- Streamlit
 - PostgreSQL
 - SQLAlchemy
+- Streamlit
 - React
 - AI Agents
-- Gemini
-- Groq
+- Google Gemini
+- Groq LLM
 
 ---
 
 # 📄 License
 
-This project is developed for educational purposes and AI agent pipeline demonstrations.
+This project is developed for educational purposes and AI-powered healthcare automation demonstrations.
