@@ -1,4 +1,4 @@
-# 🤖 AI Agent Pipeline for Healthcare CRM Automation
+# 🤖 AI Intake Agent Pipeline for Healthcare CRM Automation
 
 An AI-powered healthcare CRM automation system that processes patient and healthcare lead records, classifies them using multiple AI agents, generates personalized follow-up messages, creates CRM payloads, and visualizes results through an interactive Streamlit dashboard.
 
