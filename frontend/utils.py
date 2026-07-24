@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 # Backend Configuration
 # =====================================================
 
-API_URL = os.getenv("BACKEND_URL", "http://localhost:8000")
+API_URL = os.getenv("BACKEND_URL", "https://ai-intake-agent.onrender.com")
 
 REQUEST_TIMEOUT = int(
     os.getenv("REQUEST_TIMEOUT", "300")
