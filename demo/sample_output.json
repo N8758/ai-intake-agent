@@ -1,0 +1,26 @@
+[
+  {
+    "record_id": 1,
+    "source": "CSV",
+    "source_id": "L001",
+    "full_name": "John Smith",
+    "condition": "Diabetes",
+    "classification": "New Lead",
+    "priority": "HIGH",
+    "decision": "Immediate Follow-up",
+    "confidence": 0.96,
+    "status": "Processed"
+  },
+  {
+    "record_id": 2,
+    "source": "CSV",
+    "source_id": "L002",
+    "full_name": "Emma Johnson",
+    "condition": "Dental Consultation",
+    "classification": "New Lead",
+    "priority": "MEDIUM",
+    "decision": "Schedule Consultation",
+    "confidence": 0.91,
+    "status": "Processed"
+  }
+]

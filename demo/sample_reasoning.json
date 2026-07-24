@@ -1,0 +1,18 @@
+[
+  {
+    "record_id": 1,
+    "llm_provider": "Groq",
+    "model_name": "llama-3.3-70b-versatile",
+    "reasoning": "The patient has expressed interest in treatment and requires immediate follow-up due to the nature of the condition.",
+    "decision": "Immediate Follow-up",
+    "confidence": 0.96
+  },
+  {
+    "record_id": 2,
+    "llm_provider": "Groq",
+    "model_name": "llama-3.3-70b-versatile",
+    "reasoning": "The patient requested a routine dental consultation. A standard appointment scheduling process is sufficient.",
+    "decision": "Schedule Consultation",
+    "confidence": 0.91
+  }
+]

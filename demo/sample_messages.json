@@ -1,0 +1,16 @@
+[
+  {
+    "record_id": 1,
+    "channel": "EMAIL",
+    "subject": "Healthcare Consultation Follow-up",
+    "message": "Dear John Smith, thank you for your interest in our healthcare services. Based on your inquiry, we recommend scheduling a consultation at your earliest convenience. Our team will contact you shortly to assist with the next steps.",
+    "status": "GENERATED"
+  },
+  {
+    "record_id": 2,
+    "channel": "EMAIL",
+    "subject": "Dental Consultation Appointment",
+    "message": "Dear Emma Johnson, thank you for contacting our clinic. We have received your request for a dental consultation. Please let us know your preferred appointment date and time, and our team will confirm your booking.",
+    "status": "GENERATED"
+  }
+]
