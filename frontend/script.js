@@ -1,14 +1,9 @@
 (() => {
   "strict";
 
-  const API_BASE = (() => {
-    if (window.location.protocol === "file:") return "http://127.0.0.1:8000";
-    if (window.location.pathname.startsWith("/ui")) return "";
-    if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
-      return window.location.port === "8000" ? "" : "http://127.0.0.1:8000";
-    }
-    return "";
-  })();
+
+  const API_BASE = "https://ai-intake-agent-7m5x.onrender.com";
+
 
   const state = {
     documents: [],
@@ -207,14 +202,14 @@
           <div class="extraction-block">
             <strong>Failure explanation</strong>
             <pre>${escapeHtml(JSON.stringify({
-              document_name: detail.filename,
-              processing_stage: failure.processing_stage || "Document processing",
-              failure_category: failure.failure_category || "PROCESSING_FAILURE",
-              reason: failure.reason || "The document could not be processed.",
-              provider: failure.provider || "—",
-              timestamp: failure.timestamp || detail.created_at,
-              suggested_next_action: failure.suggested_next_action || "Retry after resolving the issue.",
-            }, null, 2))}</pre>
+        document_name: detail.filename,
+        processing_stage: failure.processing_stage || "Document processing",
+        failure_category: failure.failure_category || "PROCESSING_FAILURE",
+        reason: failure.reason || "The document could not be processed.",
+        provider: failure.provider || "—",
+        timestamp: failure.timestamp || detail.created_at,
+        suggested_next_action: failure.suggested_next_action || "Retry after resolving the issue.",
+      }, null, 2))}</pre>
           </div>` : ""}
         ${classification.rejection_reason ? `<div class="extraction-block"><strong>Rejection reason</strong><pre>${escapeHtml(classification.rejection_reason)}</pre></div>` : ""}
         ${extraction.fields ? `<div class="extraction-block"><strong>Extracted fields</strong><pre>${escapeHtml(JSON.stringify(extraction.fields, null, 2))}</pre></div>` : ""}
@@ -435,14 +430,14 @@
           <div class="extraction-block">
             <strong>Processing failure</strong>
             <pre>${escapeHtml(JSON.stringify({
-              document_name: failure.document_name || "Uploaded PDF",
-              processing_stage: failure.processing_stage || "Document processing",
-              failure_category: failure.failure_category || "PROCESSING_FAILURE",
-              reason: failure.reason || "The document could not be processed.",
-              provider: failure.provider || "—",
-              timestamp: failure.timestamp || new Date().toISOString(),
-              suggested_next_action: failure.suggested_next_action || "Retry the upload.",
-            }, null, 2))}</pre>
+          document_name: failure.document_name || "Uploaded PDF",
+          processing_stage: failure.processing_stage || "Document processing",
+          failure_category: failure.failure_category || "PROCESSING_FAILURE",
+          reason: failure.reason || "The document could not be processed.",
+          provider: failure.provider || "—",
+          timestamp: failure.timestamp || new Date().toISOString(),
+          suggested_next_action: failure.suggested_next_action || "Retry the upload.",
+        }, null, 2))}</pre>
           </div>
         `;
         toast("Processing failed — see the detailed AI Result.", "error");
