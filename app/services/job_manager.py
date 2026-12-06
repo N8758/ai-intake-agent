@@ -1,6 +1,7 @@
 import threading
 import uuid
 from typing import Dict
+from copy import deepcopy
 
 
 class JobManager:
@@ -11,6 +12,21 @@ class JobManager:
 
     _jobs: Dict[str, dict] = {}
     _lock = threading.Lock()
+    _active_document_hashes = set()
+    _hash_lock = threading.Lock()
+
+    @classmethod
+    def claim_document(cls, sha256: str) -> bool:
+        with cls._hash_lock:
+            if sha256 in cls._active_document_hashes:
+                return False
+            cls._active_document_hashes.add(sha256)
+            return True
+
+    @classmethod
+    def release_document(cls, sha256: str) -> None:
+        with cls._hash_lock:
+            cls._active_document_hashes.discard(sha256)
 
     @classmethod
     def create_job(cls, total_records: int = 0) -> str:
@@ -54,6 +70,37 @@ class JobManager:
                 job["message"] = "Processing completed"
 
     @classmethod
+    def add_success(cls, job_id: str, message: str = "Processing completed"):
+        with cls._lock:
+                job = cls._jobs.get(job_id)
+                if not job:
+                    return
+                job["completed_records"] = job.get("completed_records", 0) + 1
+                job["processed_records"] = (
+                    job.get("processed_records", 0) + 1
+                )
+                job["status"] = "COMPLETED"
+                job["progress"] = 100
+                job["message"] = message
+
+    @classmethod
+    def add_failure(cls, job_id: str, message: str):
+        with cls._lock:
+                job = cls._jobs.get(job_id)
+                if not job:
+                    return
+                job["failed_records"] = job.get("failed_records", 0) + 1
+                job["processed_records"] = (
+                    job.get("processed_records", 0) + 1
+                )
+                job["status"] = "COMPLETED"
+                if job["total_records"] > 0:
+                    job["progress"] = int(
+                        job["processed_records"] / job["total_records"] * 100
+                    )
+                job["message"] = message
+
+    @classmethod
     def fail_job(cls, job_id: str, error: str):
         with cls._lock:
 
@@ -64,10 +111,17 @@ class JobManager:
             cls._jobs[job_id]["message"] = error
 
     @classmethod
-    def get_job(cls, job_id: str):
-
+    def update_job(cls, job_id: str, updates: Dict) -> None:
         with cls._lock:
-            return cls._jobs.get(job_id)
+            job = cls._jobs.get(job_id)
+            if job is not None:
+                job.update(updates)
+
+    @classmethod
+    def get_job(cls, job_id: str):
+        with cls._lock:
+            job = cls._jobs.get(job_id)
+            return deepcopy(job) if job is not None else None
 
     @classmethod
     def delete_job(cls, job_id: str):
@@ -80,4 +134,4 @@ class JobManager:
     @classmethod
     def get_all_jobs(cls):
         with cls._lock:
-            return cls._jobs
+            return deepcopy(cls._jobs)

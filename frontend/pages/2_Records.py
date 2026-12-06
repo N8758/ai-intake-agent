@@ -38,51 +38,15 @@ def get_records():
             f"{API_URL}/records",
             timeout=REQUEST_TIMEOUT,
         )
-
         if response.status_code == 200:
             data = response.json()
-
-            if isinstance(data, list):
-                return data
-
-            return []
-
+            return data if isinstance(data, list) else []
         st.error(response.text)
-        return []
-
     except requests.exceptions.ConnectionError:
-        st.error(
-            "Cannot connect to FastAPI backend.\n\n"
-            "Start the backend first."
-        )
-        return []
-
+        st.error("Cannot connect to FastAPI backend. Start the backend first.")
     except Exception as e:
         st.error(str(e))
-        return []
-
-        if response.status_code == 200:
-            data = response.json()
-
-            if isinstance(data, list):
-                return data
-
-            return []
-
-        st.error(response.text)
-        return []
-
-    except requests.exceptions.ConnectionError:
-        st.error(
-            "Cannot connect to FastAPI backend.\n\n"
-            "Start the backend first."
-        )
-        return []
-
-    except Exception as e:
-        st.error(str(e))
-        return []
-
+    return []
 
 def refresh():
     st.cache_data.clear()

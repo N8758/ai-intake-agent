@@ -31,6 +31,12 @@ class Patient(BaseModel):
 
     priority: Optional[str] = "MEDIUM"
     classification: Optional[str] = None
+    ai_decision: Optional[str] = None
+    ai_reasoning: Optional[str] = None
+    confidence: Optional[float] = None
+    generated_message: Optional[str] = None
+    validation_passed: Optional[bool] = None
+    validation_errors: Optional[list[str]] = None
 
     model_config = ConfigDict(
         from_attributes=True

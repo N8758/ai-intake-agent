@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b172a">
+  <title>MedIntel AI Intake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard" aria-label="MedIntel AI Intake">
+      <span class="brand-mark">M</span>
+      <span><strong>MedIntel</strong><small>AI INTAKE</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <button class="nav-item active" data-view="dashboard"><span
+          class="nav-icon">⌂</span><span>Dashboard</span></button>
+      <button class="nav-item" data-view="documents"><span class="nav-icon">▤</span><span>Documents</span></button>
+      <button class="nav-item" data-view="records"><span class="nav-icon">♙</span><span>Patient Records</span></button>
+      <button class="nav-item" data-view="pipeline"><span class="nav-icon">⌘</span><span>Agent Pipeline</span></button>
+      <button class="nav-item" data-view="messages"><span class="nav-icon">✉</span><span>Generated
+          Messages</span></button>
+      <button class="nav-item" data-view="crm"><span class="nav-icon">◇</span><span>CRM Output</span></button>
+      <button class="nav-item" data-view="activity"><span class="nav-icon">◷</span><span>Activity</span></button>
+      <button class="nav-item" data-view="providers"><span class="nav-icon">◉</span><span>AI Providers</span></button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="system-status"><span class="status-dot"></span>
+        <div><strong>System operational</strong><small id="api-status">Checking API...</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menu-button" aria-label="Open menu">☰</button>
+      <div>
+        <p class="eyebrow">Healthcare operations</p>
+        <h1 id="page-title">Intelligence overview</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="refresh-button" title="Refresh data" aria-label="Refresh data">↻</button>
+        <button class="primary-button" id="open-upload"><span>＋</span> Upload document</button>
+      </div>
+    </header>
+
+    <section class="view active" id="dashboard-view">
+      <div class="stats-grid" id="stats-grid">
+        <article class="stat-card skeleton"></article>
+        <article class="stat-card skeleton"></article>
+        <article class="stat-card skeleton"></article>
+        <article class="stat-card skeleton"></article>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="panel upload-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Document intake</p>
+              <h2>Upload & analyze</h2>
+            </div>
+            <span class="badge" id="upload-limit">PDF only</span>
+          </div>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a PDF or drop it here">
+            <input type="file" id="pdf-input" accept=".pdf,application/pdf" hidden>
+            <div class="drop-icon">⇧</div>
+            <strong>Drop a healthcare PDF here</strong>
+            <span>or <u>browse your files</u></span>
+          </div>
+          <div class="upload-progress hidden" id="upload-progress">
+            <div class="progress-meta"><span id="progress-name">Preparing document...</span><strong
+                id="progress-percent">0%</strong></div>
+            <div class="progress-track">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p id="progress-message">Uploading securely...</p>
+          </div>
+        </article>
+
+        <article class="panel result-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Latest analysis</p>
+              <h2>AI result</h2>
+            </div>
+            <span class="badge neutral" id="result-status">Waiting</span>
+          </div>
+          <div id="result-empty" class="empty-state">
+            <div class="empty-icon">AI</div>
+            <h3>No document analyzed yet</h3>
+            <p>Upload a PDF to view classification and extracted fields.</p>
+          </div>
+          <div id="result-content" class="result-content hidden"></div>
+        </article>
+      </div>
+
+      <article class="panel recent-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Document history</p>
+            <h2>Recent documents</h2>
+          </div>
+          <button class="text-button" data-view-link="documents">View all →</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Confidence</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody id="recent-documents">
+              <tr>
+                <td colspan="6" class="table-loading">Loading documents...</td>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="view" id="documents-view">
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Intake archive</p>
+            <h2 id="document-page-title">Document history</h2>
+          </div>
+          <div class="heading-actions">
+            <button class="secondary-button hidden" id="clear-document-filter">← Back to all</button>
+            <button class="secondary-button" id="export-documents">Export CSV</button>
+            <input id="document-search" class="search-input" type="search" placeholder="Search documents..."
+              aria-label="Search documents">
+          </div>
+        </div>
+        <div class="filter-pills" id="document-filter-pills">
+          <button class="filter-pill active" data-document-filter="ALL">All</button>
+          <button class="filter-pill" data-document-filter="REJECTED">Rejected</button>
+          <button class="filter-pill" data-document-filter="FAILED">Failed</button>
+          <button class="filter-pill" data-document-filter="COMPLETED">Completed</button>
+          <button class="filter-pill" data-document-filter="REVIEW_REQUIRED">Review required</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Confidence</th>
+                <th>SHA-256</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody id="all-documents">
+              <tr>
+                <td colspan="7" class="table-loading">Loading documents...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="view" id="records-view">
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">CRM database</p>
+            <h2>Patient & lead records</h2>
+          </div>
+          <input id="record-search" class="search-input" type="search" placeholder="Search records..."
+            aria-label="Search records">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Source</th>
+                <th>Classification</th>
+                <th>Priority</th>
+                <th>Validation</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody id="records-table">
+              <tr>
+                <td colspan="6" class="table-loading">Loading records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="view" id="activity-view">
+      <div class="activity-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Audit trail</p>
+              <h2>Processing logs</h2>
+            </div>
+          </div>
+          <div id="activity-list" class="activity-list">
+            <p class="table-loading">Loading activity...</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="pipeline-view">
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Execution trace</p>
+            <h2>Agent Pipeline</h2>
+          </div>
+        </div>
+        <div id="pipeline-list" class="activity-list">
+          <p class="table-loading">Loading pipeline events...</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="view" id="messages-view">
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Communication</p>
+            <h2>Generated Messages</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Channel</th>
+                <th>Subject</th>
+                <th>Status</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody id="messages-table">
+              <tr>
+                <td colspan="4" class="table-loading">Loading messages...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="view" id="crm-view">
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Customer systems</p>
+            <h2>CRM Output</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Record</th>
+                <th>Endpoint</th>
+                <th>Status</th>
+                <th>Response</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody id="crm-table">
+              <tr>
+                <td colspan="5" class="table-loading">Loading CRM output...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="view" id="providers-view">
+      <div class="dashboard-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Primary provider</p>
+              <h2 id="primary-provider-name">Configured provider</h2>
+            </div><span class="badge neutral" id="primary-provider-status">Checking</span>
+          </div>
+          <div class="extraction-block"><strong>Availability</strong>
+            <pre id="primary-provider-details">No provider call is made while loading this page.</pre>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Fallback provider</p>
+              <h2 id="fallback-provider-name">Fallback provider</h2>
+            </div><span class="badge neutral" id="fallback-provider-status">Checking</span>
+          </div>
+          <div class="extraction-block"><strong>Availability</strong>
+            <pre id="fallback-provider-details">No provider call is made while loading this page.</pre>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <aside class="detail-drawer" id="detail-drawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <article class="drawer-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Document analysis</p>
+          <h2 id="drawer-title">Document details</h2>
+        </div>
+        <button class="icon-button" id="close-drawer" aria-label="Close details">×</button>
+      </div>
+      <div id="drawer-content">
+        <p class="table-loading">Loading document details...</p>
+      </div>
+    </article>
+  </aside>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="./script.js"></script>
+</body>
+
+</html>

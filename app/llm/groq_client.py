@@ -7,7 +7,9 @@ class GroqClient:
 
     def __init__(self):
         self.client = Groq(
-            api_key=settings.GROQ_API_KEY
+            api_key=settings.GROQ_API_KEY,
+            timeout=settings.LLM_TIMEOUT_SECONDS,
+            max_retries=1,
         )
         self.model = settings.GROQ_MODEL
 
@@ -39,6 +41,8 @@ class GroqClient:
             model=self.model,
             messages=messages,
             temperature=temperature,
+            max_tokens=3000,
+            response_format={"type": "json_object"},
         )
 
         return response.choices[0].message.content.strip()

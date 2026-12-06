@@ -1,0 +1,84 @@
+
+# ==========================================
+# MEDINTEL AI - GIT IGNORE
+# ==========================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+.streamlit/secrets.toml
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+instance/
+
+# Sensitive uploaded documents and local storage
+uploads/
+storage/
+private_data/
+temp/
+tmp/
+
+# Logs
+*.log
+logs/
+
+# Testing and coverage
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Build and distribution
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Frontend dependencies and build
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+.vite/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Credentials and certificates
+*.pem
+*.key
+service-account*.json
+credentials*.json
+
+# Local backups
+*.bak
+*.backup
+*.old

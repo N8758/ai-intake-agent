@@ -21,14 +21,23 @@ class Validator:
     @staticmethod
     def validate(records):
         valid = []
+        invalid = []
 
         for record in records:
             if isinstance(record, Lead):
                 if Validator.validate_lead(record):
                     valid.append(record)
+                else:
+                    record.validation_passed = False
+                    record.validation_errors = ["Missing first name or last name"]
+                    invalid.append(record)
 
             elif isinstance(record, Patient):
                 if Validator.validate_patient(record):
                     valid.append(record)
+                else:
+                    record.validation_passed = False
+                    record.validation_errors = ["Missing first name or last name"]
+                    invalid.append(record)
 
-        return valid
+        return valid + invalid

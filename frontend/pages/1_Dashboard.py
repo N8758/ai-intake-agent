@@ -25,37 +25,54 @@ st.divider()
 # -----------------------------
 # API Helpers
 # -----------------------------
+@st.cache_data(ttl=30, show_spinner=False)
 def get_records():
     try:
         response = requests.get(
-    f"{API_URL}/records",
-    timeout=REQUEST_TIMEOUT,
-)
-
+            f"{API_URL}/records",
+            timeout=REQUEST_TIMEOUT,
+        )
         if response.status_code == 200:
             data = response.json()
-
             if isinstance(data, list):
                 return data
-
             if isinstance(data, dict):
                 if "records" in data:
                     return data["records"]
-
             return []
-
     except Exception:
-        pass
+        return []
+
+
+@st.cache_data(ttl=3, show_spinner=False)
+def get_job_status(job_id):
+    try:
+        response = requests.get(
+            f"{API_URL}/jobs/{job_id}",
+            timeout=REQUEST_TIMEOUT,
+        )
+        if response.status_code == 200:
+            return response.json()["data"]
+    except Exception:
+        return None
+    return None
 
     return []
 
 
 # -----------------------------
-# Load Data
+# Load Data Lazily
 # -----------------------------
-records = get_records()
+records = []
+if st.session_state.get("load_records"):
+    with st.spinner("Loading recent records..."):
+        records = get_records()
 
-# Demo data if backend is empty/offline
+if st.button("Load dashboard records", key="load_dashboard_records"):
+    st.session_state.load_records = True
+    records = get_records()
+    st.rerun()
+
 if len(records) == 0:
 
     records = [
@@ -223,15 +240,8 @@ with c2:
     if "job_id" in st.session_state:
 
         try:
-
-            response = requests.get(
-                f"{API_URL}/jobs/{st.session_state['job_id']}",
-                timeout=REQUEST_TIMEOUT,
-            )
-
-            if response.status_code == 200:
-
-                job = response.json()["data"]
+            job = get_job_status(st.session_state["job_id"])
+            if job is not None:
 
                 st.progress(job["progress"] / 100)
 
@@ -245,7 +255,7 @@ with c2:
 
                  import time
 
-                 time.sleep(2)
+                 time.sleep(3)
 
                  st.rerun()
 
@@ -306,6 +316,76 @@ with c2:
 
 
 with c3:
+    uploaded_pdf = st.file_uploader(
+        "📤 Choose Healthcare PDF",
+        type=["pdf"],
+        key="healthcare_pdf",
+    )
+    if uploaded_pdf is not None:
+        st.write(f"**File:** {uploaded_pdf.name}")
+        st.write(f"**Size:** {uploaded_pdf.size / 1024:.1f} KB")
+        if st.button("🚀 Process PDF"):
+            files = {
+                "file": (
+                    uploaded_pdf.name,
+                    uploaded_pdf,
+                    "application/pdf",
+                )
+            }
+            try:
+                response = requests.post(
+                    f"{API_URL}/pipeline/upload-pdf",
+                    files=files,
+                    timeout=REQUEST_TIMEOUT,
+                )
+                if response.status_code == 200:
+                    data = response.json()
+                    st.session_state["pdf_job_id"] = data["job_id"]
+                    st.success("PDF processing started")
+                else:
+                    st.error(response.json().get("detail", response.text))
+            except Exception as e:
+                st.error(str(e))
+
+    if "pdf_job_id" in st.session_state:
+        try:
+            job = get_job_status(st.session_state["pdf_job_id"])
+            if job is not None:
+                st.progress(job["progress"] / 100)
+                st.write(job["message"])
+                result = job.get("result")
+                if result:
+                    classification = result.get("classification") or {}
+                    st.write(f"**Status:** {job['status']}")
+                    st.write(
+                        f"**Document category:** "
+                        f"{classification.get('document_category', '-')}"
+                    )
+                    st.write(
+                        f"**Document type:** "
+                        f"{classification.get('document_type', '-')}"
+                    )
+                    st.write(
+                        f"**Confidence:** "
+                        f"{classification.get('confidence', 0):.2f}"
+                    )
+                    if classification.get("rejection_reason"):
+                        st.error(classification["rejection_reason"])
+                    if classification.get("requires_manual_review"):
+                        st.warning("Manual review required")
+                    if result.get("extraction"):
+                        st.json(result["extraction"]["fields"])
+                    st.write("**Processing timings:**")
+                    st.json(result.get("timings_ms", {}))
+                if job["status"] == "PROCESSING":
+                    import time
+                    time.sleep(3)
+                    st.rerun()
+                if job["status"] in {"COMPLETED", "FAILED"}:
+                    del st.session_state["pdf_job_id"]
+        except Exception as e:
+            st.error(str(e))
+
     if st.button(
         "🔄 Refresh",
         use_container_width=True,

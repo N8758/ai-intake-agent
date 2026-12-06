@@ -1,6 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 import tempfile
 import traceback
+import time
+from pathlib import Path
+from app.settings import settings
 
 
 
@@ -91,3 +94,57 @@ async def upload_csv(
             status_code=500,
             detail=str(exc),
         )
+
+
+@router.post("/upload-pdf")
+async def upload_pdf(
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+):
+    upload_started = time.perf_counter()
+    filename = file.filename or "upload.pdf"
+    suffix = Path(filename).suffix.lower()
+    content_type = file.content_type or "application/pdf"
+    if suffix != ".pdf":
+        raise HTTPException(status_code=400, detail="Only .pdf files are accepted.")
+    if content_type not in ("application/pdf", "application/x-pdf"):
+        raise HTTPException(status_code=400, detail="Invalid PDF MIME type.")
+
+    data = await file.read()
+    max_bytes = settings.PDF_MAX_FILE_SIZE_MB * 1024 * 1024
+    if len(data) > max_bytes:
+        raise HTTPException(
+            status_code=413,
+            detail=f"PDF exceeds {settings.PDF_MAX_FILE_SIZE_MB} MB.",
+        )
+    if len(data) < 5 or not data.startswith(b"%PDF-"):
+        raise HTTPException(status_code=400, detail="Invalid PDF signature.")
+
+    try:
+        with tempfile.NamedTemporaryFile(
+            delete=False,
+            suffix=".pdf",
+        ) as temp:
+            temp.write(data)
+            temp_path = temp.name
+
+        job_id = JobManager.create_job(total_records=1)
+        executor.submit(
+            UploadProcessor.process_pdf_job,
+            job_id,
+            temp_path,
+            filename,
+            content_type,
+        )
+        return {
+            "success": True,
+            "job_id": job_id,
+            "status": "PROCESSING",
+            "message": "PDF uploaded successfully. Document processing started.",
+            "upload_response_ms": round(
+                (time.perf_counter() - upload_started) * 1000,
+                2,
+            ),
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc))

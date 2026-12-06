@@ -13,7 +13,6 @@ class ClassificationService:
         self.priority = PriorityAgent()
         self.decision = DecisionAgent()
         self.reasoning = ReasoningAgent()
-        self.validation = ValidationAgent()
 
     def process(self, record):
 
@@ -33,7 +32,5 @@ class ClassificationService:
         )
 
         record = self.reasoning.run(record)
-
-        record = self.validation.run(record)
 
         return record

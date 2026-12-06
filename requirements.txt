@@ -25,8 +25,11 @@ python-multipart
 
 email-validator
 
+PyMuPDF
+
 orjson
 
 pytest
 
 groq
+psycopg2-binary

@@ -167,6 +167,22 @@ class CRMPayload(Base):
     )
 
 
+class DocumentIntake(Base):
+    __tablename__ = "document_intakes"
+
+    id = Column(Integer, primary_key=True, index=True)
+    sha256 = Column(String(64), unique=True, nullable=False, index=True)
+    filename = Column(String)
+    document_category = Column(String)
+    document_type = Column(String)
+    confidence = Column(Float)
+    status = Column(String)
+    classification_json = Column(Text)
+    extraction_json = Column(Text)
+    timings_json = Column(Text)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
 class ProcessingLog(Base):
     __tablename__ = "processing_logs"
 

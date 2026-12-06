@@ -5,10 +5,25 @@ from sqlalchemy.orm import sessionmaker
 from app.settings import settings
 
 
+connect_args = {}
+if settings.DATABASE_URL.lower().startswith("sqlite"):
+    connect_args["check_same_thread"] = False
+
+engine_options = {
+    "connect_args": connect_args,
+    "echo": False,
+}
+if not settings.DATABASE_URL.lower().startswith("sqlite"):
+    engine_options.update(
+        pool_pre_ping=True,
+        pool_recycle=180,
+        pool_size=5,
+        max_overflow=10,
+    )
+
 engine = create_engine(
     settings.DATABASE_URL,
-    connect_args={"check_same_thread": False},
-    echo=False,
+    **engine_options,
 )
 
 SessionLocal = sessionmaker(

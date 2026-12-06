@@ -32,23 +32,19 @@ class PipelineService:
         self.logger = LoggingService(db)
 
     def process_record(self, record):
-
         try:
-
             record = self.enrichment.enrich(record)
-
             record = self.classification.process(record)
-
+            classification = getattr(record, "classification", None)
+            if not classification or str(classification).upper() == "UNKNOWN":
+                raise ValueError(
+                    "Unknown classification has no valid business reason "
+                    "for CRM or generated-message output."
+                )
             record = self.messaging.generate(record)
-
-            # ADD THIS LINE
             record = self.validation.run(record)
-
-
-            
-
-            # Save into database
             db_record = self.repository.create_record(record)
+            self.db.commit()
 
             self.repository.save_reasoning_log({
     "record_id": db_record.id,
@@ -68,19 +64,14 @@ class PipelineService:
 })
 
 
-            # Send database record to CRM
             self.crm.save_payload(db_record)
-
-            # Log success
             self.logger.info(
                 db_record.id,
                 "Pipeline completed successfully.",
             )
-
             return db_record
-
         except Exception as exc:
-
+            self.db.rollback()
             self.logger.error(
                 getattr(record, "id", None),
                 str(exc),
