@@ -1,8 +1,19 @@
 # 🤖 AI Intake Agent Pipeline for Healthcare CRM Automation
 
-\<p align="center">   \<strong>An AI-powered healthcare intake pipeline for intelligent patient processing, data enrichment, and CRM automation.\</strong> \</p>
+<p align="center">
+  <strong>An AI-powered healthcare intake pipeline for intelligent patient processing, data enrichment, and CRM automation.</strong>
+</p>
 
-\<p align="center">   \<a href="[https://github.com/N8758/ai-intake-agent](https://github.com/N8758/ai-intake-agent)">     \<img src="[https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github)" alt="GitHub">   \</a>   \<img src="[https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python">   \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" alt="FastAPI">   \<img src="[https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white)" alt="PostgreSQL">   \<img src="[https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge\&logo=streamlit\&logoColor=white)" alt="Streamlit">   \<img src="[https://img.shields.io/badge/AI-Gemini%20%7C%20Groq-8E75B2?style=for-the-badge](https://img.shields.io/badge/AI-Gemini%20%7C%20Groq-8E75B2?style=for-the-badge)" alt="AI Providers"> \</p>
+<p align="center">
+  <a href="https://github.com/N8758/ai-intake-agent">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub">
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/AI-Gemini%20%7C%20Groq-8E75B2?style=for-the-badge" alt="AI Providers">
+</p>
 
 ---
 
@@ -65,21 +76,21 @@ flowchart TD
 
 Every uploaded healthcare record passes through a sequence of processing stages:
 
-| Step | Component            | Responsibility                                |
-| ---- | -------------------- | --------------------------------------------- |
-| 01   | Record Ingestion     | Read and normalize uploaded CSV records       |
-| 02   | Data Validation      | Identify missing and invalid information      |
-| 03   | Data Enrichment      | Enrich available record information           |
-| 04   | Classification Agent | Identify patient or lead categories           |
-| 05   | Priority Engine      | Assign LOW, MEDIUM, or HIGH priority          |
-| 06   | Decision Engine      | Recommend the next action                     |
-| 07   | Confidence Scoring   | Calculate confidence for AI-generated results |
-| 08   | Reasoning Generator  | Explain AI decisions                          |
-| 09   | Message Generator    | Create personalized follow-up messages        |
-| 10   | Summary Generator    | Generate concise record summaries             |
-| 11   | CRM Generator        | Create structured CRM payloads                |
-| 12   | Database Storage     | Persist records and processing history        |
-| 13   | Dashboard            | Display analytics and processing results      |
+| Step | Component | Responsibility |
+|---|---|---|
+| 01 | Record Ingestion | Read and normalize uploaded CSV records |
+| 02 | Data Validation | Identify missing and invalid information |
+| 03 | Data Enrichment | Enrich available record information |
+| 04 | Classification Agent | Identify patient or lead categories |
+| 05 | Priority Engine | Assign LOW, MEDIUM, or HIGH priority |
+| 06 | Decision Engine | Recommend the next action |
+| 07 | Confidence Scoring | Calculate confidence for AI-generated results |
+| 08 | Reasoning Generator | Explain AI decisions |
+| 09 | Message Generator | Create personalized follow-up messages |
+| 10 | Summary Generator | Generate concise record summaries |
+| 11 | CRM Generator | Create structured CRM payloads |
+| 12 | Database Storage | Persist records and processing history |
+| 13 | Dashboard | Display analytics and processing results |
 
 ## 🧠 AI Components
 
@@ -230,13 +241,13 @@ The application uses a relational database to manage healthcare records and AI p
 
 Core data entities include:
 
-| Table                | Purpose                                    |
-| -------------------- | ------------------------------------------ |
-| `records`            | Stores patient and healthcare lead records |
-| `reasoning_logs`     | Stores AI-generated reasoning              |
-| `generated_messages` | Stores personalized messages               |
-| `crm_payloads`       | Stores CRM-ready structured payloads       |
-| `processing_logs`    | Tracks pipeline processing activity        |
+| Table | Purpose |
+|---|---|
+| `records` | Stores patient and healthcare lead records |
+| `reasoning_logs` | Stores AI-generated reasoning |
+| `generated_messages` | Stores personalized messages |
+| `crm_payloads` | Stores CRM-ready structured payloads |
+| `processing_logs` | Tracks pipeline processing activity |
 
 The actual database schema is maintained in the `database/` directory.
 
@@ -244,14 +255,14 @@ The actual database schema is maintained in the `database/` directory.
 
 The FastAPI backend exposes REST endpoints for healthcare record processing and result retrieval.
 
-| Method | Endpoint           | Description                    |
-| ------ | ------------------ | ------------------------------ |
-| POST   | `/pipeline/upload` | Upload and process CSV records |
-| GET    | `/records`         | Retrieve processed records     |
-| GET    | `/crm`             | Retrieve CRM payloads          |
-| GET    | `/messages`        | Retrieve generated messages    |
-| GET    | `/reasoning`       | Retrieve AI reasoning logs     |
-| GET    | `/logs`            | Retrieve processing logs       |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/pipeline/upload` | Upload and process CSV records |
+| GET | `/records` | Retrieve processed records |
+| GET | `/crm` | Retrieve CRM payloads |
+| GET | `/messages` | Retrieve generated messages |
+| GET | `/reasoning` | Retrieve AI reasoning logs |
+| GET | `/logs` | Retrieve processing logs |
 
 For the complete API specification, use the interactive Swagger documentation at `/docs`.
 
@@ -283,7 +294,6 @@ Dashboard modules include:
 
 ```bash
 git clone https://github.com/N8758/ai-intake-agent.git
-
 cd ai-intake-agent
 ```
 
@@ -293,7 +303,6 @@ cd ai-intake-agent
 
 ```powershell
 python -m venv .venv
-
 .venv\Scripts\Activate.ps1
 ```
 
@@ -301,7 +310,6 @@ python -m venv .venv
 
 ```bash
 python3 -m venv .venv
-
 source .venv/bin/activate
 ```
 
@@ -382,12 +390,12 @@ Open the local dashboard URL displayed in your terminal.
 
 The application can be prepared for deployment using the following services:
 
-| Component   | Platform                                                |
-| ----------- | ------------------------------------------------------- |
-| Backend API | [Render](https://render.com/)                           |
-| Dashboard   | [Streamlit Community Cloud](https://streamlit.io/cloud) |
-| Database    | [PostgreSQL](https://www.postgresql.org/)               |
-| Source Code | [GitHub](https://github.com/)                           |
+| Component | Platform |
+|---|---|
+| Backend API | [Render](https://render.com/) |
+| Dashboard | [Streamlit Community Cloud](https://streamlit.io/cloud) |
+| Database | [PostgreSQL](https://www.postgresql.org/) |
+| Source Code | [GitHub](https://github.com/) |
 
 Deployment requires appropriate environment variables, database configuration, and secure service settings.
 
@@ -450,6 +458,6 @@ If you find this project useful or interesting, consider giving it a ⭐ on GitH
 
 [⭐ Star AI Intake Agent](https://github.com/N8758/ai-intake-agent)
 
-\<p align="center">
-&#x20; \<strong>AI Intake Agent — Intelligent Healthcare Processing. Smarter Decisions. Seamless CRM Automation.\</strong>
-\</p>
+<p align="center">
+  <strong>AI Intake Agent — Intelligent Healthcare Processing. Smarter Decisions. Seamless CRM Automation.</strong>
+</p>
